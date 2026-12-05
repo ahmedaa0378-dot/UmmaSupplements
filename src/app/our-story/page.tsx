@@ -3,11 +3,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { media } from "@/content/media";
 import { getCompany } from "@/lib/content";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Our story",
   description: "Why UMMA makes simple, single-ingredient nutrition with halal you can check for yourself.",
-};
+  path: "/our-story",
+  image: media.familyBreakfast,
+});
 
 const promises = [
   {

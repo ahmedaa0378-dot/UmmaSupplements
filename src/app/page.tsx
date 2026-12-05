@@ -10,6 +10,7 @@ import { Research } from "@/components/Research";
 import { Reviews } from "@/components/Reviews";
 import { Ritual } from "@/components/Ritual";
 import { getChecks, getGuide, getHome, getProducts, getReviews } from "@/lib/content";
+import { faqPage, JsonLd } from "@/lib/seo";
 
 export default async function HomePage() {
   const [home, products, reviews, guide, checks] = await Promise.all([
@@ -26,6 +27,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <JsonLd data={faqPage(home.faq)} />
       <Hero {...home.hero} />
 
       {/* Four quiet facts. Halal is one of them, not the headline. */}
@@ -51,7 +53,7 @@ export default async function HomePage() {
       {/* Her story: what changes after forty */}
       <section className="wrap py-20 md:py-32">
         <div className="mx-auto max-w-[920px] text-center">
-          <p className="display text-[120px] leading-none text-brass md:text-[200px]" aria-hidden="true">{home.story.stat}</p>
+          <p className="display text-[120px] leading-none text-brass-deep md:text-[200px]" aria-hidden="true">{home.story.stat}</p>
           <h2 className="mt-2 text-[34px] md:mt-0 md:text-[52px]">
             <span className="sr-only">{home.story.stat} </span>
             {home.story.statement}

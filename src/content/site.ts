@@ -39,6 +39,7 @@ export type Product = {
   ingredients: string;
   howTo: string[];
   listing?: Partial<Listing>;
+  seo?: { title: string; description: string };
 };
 
 /*
@@ -68,6 +69,7 @@ const collagenHowTo = [
 export const products: Product[] = [
   {
     slug: "collagen",
+    seo: { title: "Halal Bovine Collagen Powder, Unflavoured, 250 g", description: "Unflavoured hydrolysed bovine collagen peptides, types I and III. 10 g a scoop, 25 servings, no added sugar or additives. Halal. Delivered across India." },
     name: "Halal Collagen Protein",
     short: "Bovine peptides, types I and III, unflavoured",
     kind: "Food supplement",
@@ -143,6 +145,7 @@ export const products: Product[] = [
   },
   {
     slug: "marine-collagen",
+    seo: { title: "Marine Collagen Peptides Powder, Unflavoured, 250 g", description: "Unflavoured hydrolysed marine collagen peptides from fish, mainly type I. 10 g a scoop, 25 servings. Delivered across India." },
     name: "Marine Collagen Peptides",
     short: "Type I, unflavoured",
     kind: "Food supplement",
@@ -187,6 +190,7 @@ export const products: Product[] = [
   },
   {
     slug: "perimenopause-blend",
+    seo: { title: "Perimenopause Daily Nutrition Blend, Café Mocha", description: "A café mocha daily nutrition blend for women in their forties. Full formula published before launch. Delivered across India." },
     name: "Perimenopause Daily Nutrition Blend",
     short: "Daily nutrition blend, café mocha",
     kind: "Food supplement",
@@ -216,6 +220,7 @@ export const products: Product[] = [
   },
   {
     slug: "gelatin",
+    seo: { title: "Halal Bovine Gelatin Powder, Unflavoured, 100 g", description: "Pure, unflavoured halal bovine gelatin for jellies, puddings and home cooking. Delivered across India." },
     name: "Halal Gelatin",
     short: "Pure bovine gelatin, unflavoured",
     kind: "Food supplement",
@@ -255,6 +260,7 @@ export const products: Product[] = [
   },
   {
     slug: "henna",
+    seo: { title: "Premium Henna Powder for Hair", description: "Henna leaf (Lawsonia inermis), milled fine so it mixes to a smooth paste for hair. Delivered across India." },
     name: "Premium Henna Powder",
     short: "For hair, finely milled",
     kind: "Personal care",
@@ -293,6 +299,7 @@ export const products: Product[] = [
   },
   {
     slug: "multani-mitti",
+    seo: { title: "Multani Mitti (Fuller's Earth) Face Pack Powder", description: "Natural fuller's earth, the clay generations of Indian homes have used as a face pack. Delivered across India." },
     name: "Multani Mitti",
     short: "Fuller's earth face pack",
     kind: "Personal care",
@@ -479,7 +486,7 @@ export const home = {
     },
     {
       q: "Do you deliver across India, and is cash on delivery available?",
-      a: "We will deliver across India. Delivery times and cash on delivery terms will be confirmed here at launch.",
+      a: "Yes. We deliver across India, usually within 3 to 7 working days of dispatch, with free shipping on orders of ₹999 or more. Cash on delivery is available on eligible pincodes for orders up to ₹5,000, with a ₹49 fee.",
     },
   ],
 };
@@ -672,3 +679,35 @@ export const myths = {
     },
   ],
 };
+
+/* Short, direct answers for search snippets and AI answers (AEO). Each is 40 to 70 words. */
+export const quickAnswers = [
+  {
+    q: "What is collagen?",
+    a: "Collagen is the main structural protein in the body, making up about 30% of its protein. It gives skin, tendons, cartilage and bone their strength. The body makes its own collagen from the protein you eat, and makes less of it each year from the mid-twenties.",
+  },
+  {
+    q: "Is collagen halal?",
+    a: "Collagen is halal only when its source and processing are halal. Bovine collagen must come from cattle slaughtered according to Islamic rules, and marine collagen comes from fish. Either way, look for a certificate from a recognised halal body, with an issuer, number and expiry date you can check.",
+  },
+  {
+    q: "Bovine or marine collagen: which should I choose?",
+    a: "Both are hydrolysed collagen peptides that dissolve in a drink. Bovine collagen provides types I and III; marine collagen, from fish, is mainly type I. Choose the source that suits your diet. The dose, the quality of the peptides and what else is in the tub matter more than the source.",
+  },
+  {
+    q: "How much collagen should I take a day?",
+    a: "Published trials have used between 2.5 g and 15 g of collagen peptides a day. One level scoop of UMMA collagen gives 10 g. There is no need to take more than the label says; what matters is taking it every day.",
+  },
+  {
+    q: "When is the best time to take collagen?",
+    a: "Any time you will remember. Studies looked at daily use, not at the time of day. Most people stir it into morning chai or coffee; others add it to a post-workout shake. Taking it every day matters more than when.",
+  },
+  {
+    q: "How long does collagen take to work?",
+    a: "The trials measured changes after eight to twelve weeks of daily use, and some ran for six months. Think in months, not days. Results differ from person to person, and collagen is a food supplement, not a treatment for any condition.",
+  },
+  {
+    q: "Can men take collagen?",
+    a: "Yes. Collagen is a protein that everyone's body uses, men and women alike. One trial gave 15 g a day to older men on a strength-training programme. Many people add it to a post-workout shake; others take it in their morning chai.",
+  },
+];

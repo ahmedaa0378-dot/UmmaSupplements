@@ -98,7 +98,7 @@ export function CollagenCycle({
                 <svg viewBox="0 0 200 140" className="w-full border-y border-brass/40" role="img" aria-hidden="true">
                   <Drawing />
                 </svg>
-                <p className="display mt-6 text-[40px] leading-none text-brass">{i + 1}</p>
+                <p className="display mt-6 text-[40px] leading-none text-brass-deep">{i + 1}</p>
                 <h3 className="mt-3 text-[28px] leading-tight">{s.title}</h3>
                 <p className="mt-3 text-muted">{s.body}</p>
               </li>

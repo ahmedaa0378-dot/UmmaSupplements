@@ -1,4 +1,4 @@
-import { certificate, checks, company, cycle, guide, home, myths, nav, products, reviews } from "@/content/site";
+import { certificate, checks, company, cycle, guide, home, myths, nav, products, quickAnswers, reviews } from "@/content/site";
 
 /*
   Single entry point for content. Pages only call these functions, so when Supabase is
@@ -47,4 +47,8 @@ export async function getCycle() {
 
 export async function getMyths() {
   return myths;
+}
+
+export async function getQuickAnswers() {
+  return quickAnswers;
 }

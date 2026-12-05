@@ -4,18 +4,39 @@ import Link from "next/link";
 import { CollagenCycle } from "@/components/CollagenCycle";
 import { Myths } from "@/components/Myths";
 import { Research } from "@/components/Research";
-import { getCycle, getGuide, getHome, getMyths } from "@/lib/content";
+import { getCycle, getGuide, getHome, getMyths, getQuickAnswers } from "@/lib/content";
+import { QuickAnswers } from "@/components/QuickAnswers";
+import { article, breadcrumbs, CONTENT_UPDATED, faqPage, JsonLd, pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "The collagen guide",
-  description: "What collagen is, what hydrolysed means, types I and III, and how to take it.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "Collagen guide: types, how much to take and what the research says",
+  description:
+    "What collagen is, what hydrolysed means, bovine or marine, types I and III, how much to take a day and what published trials found. Halal collagen explained.",
+  path: "/collagen-guide",
+});
 
 export default async function GuidePage() {
-  const [guide, home, cycle, myths] = await Promise.all([getGuide(), getHome(), getCycle(), getMyths()]);
+  const [guide, home, cycle, myths, answers] = await Promise.all([getGuide(), getHome(), getCycle(), getMyths(), getQuickAnswers()]);
 
   return (
     <>
+      <JsonLd
+        data={[
+          article({
+            headline: "The collagen guide",
+            description: guide.intro,
+            path: "/collagen-guide",
+            image: guide.sections[0].image,
+            published: "2026-11-22",
+            modified: CONTENT_UPDATED,
+          }),
+          faqPage(answers),
+          breadcrumbs([
+            { name: "Home", path: "/" },
+            { name: "The collagen guide", path: "/collagen-guide" },
+          ]),
+        ]}
+      />
       <section className="bg-cream">
         <div className="wrap py-14 md:py-20">
           <h1 className="text-[56px] md:text-[88px]">{guide.heading}</h1>
@@ -30,7 +51,9 @@ export default async function GuidePage() {
         </div>
       </section>
 
-      <div className="wrap py-6 md:py-12">
+      <QuickAnswers items={answers} />
+
+      <div className="wrap border-t border-brass/40 py-6 md:py-12">
         {guide.sections.map((s, i) => (
           <section
             key={s.id}

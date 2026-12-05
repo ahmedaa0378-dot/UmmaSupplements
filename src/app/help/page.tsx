@@ -1,25 +1,33 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Faq } from "@/components/Faq";
+import { policy } from "@/content/legal";
 import { getCompany, getHome } from "@/lib/content";
+import { faqPage, JsonLd, pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Help",
-  description: "Delivery, returns, payment and how to reach UMMA Supplements.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "Help: delivery, payment and returns",
+  description: "Delivery across India, cash on delivery, returns and refunds, and how to reach UMMA Supplements on WhatsApp, phone or email.",
+  path: "/help",
+});
 
-/* Delivery and returns details are placeholders until the policies (plan step 20) are agreed. */
+const inr = (n: number) => "₹" + n.toLocaleString("en-IN");
+
 const topics = [
   {
     title: "Delivery",
-    body: "We deliver across India. Delivery times and charges for your pincode are shown at checkout.",
+    body: `We deliver across India. Orders ship within ${policy.dispatchDays} working days and usually arrive ${policy.deliveryDays} working days later. Shipping is free on orders of ${inr(policy.freeShippingAbove)} or more, and ${inr(policy.shippingFee)} below that.`,
+    link: { href: "/shipping-policy", label: "Shipping policy" },
   },
   {
     title: "Payment",
-    body: "Pay by UPI, card, net banking or wallet. Cash on delivery is available on eligible pincodes.",
+    body: `Pay by UPI, card, net banking or wallet. Cash on delivery is available on eligible pincodes for orders up to ${inr(policy.codLimit)}, with a ${inr(policy.codFee)} fee.`,
+    link: { href: "/terms", label: "Terms and conditions" },
   },
   {
     title: "Returns and refunds",
-    body: "If your order arrives damaged or wrong, message us with a photo and we will put it right. The full returns policy is published before launch.",
+    body: `Cancel free before your order ships. Unopened products can be returned within ${policy.returnWindowDays} days. If something arrives damaged or wrong, tell us within ${policy.damageReportHours} hours and we will put it right.`,
+    link: { href: "/refund-policy", label: "Cancellation, returns and refunds" },
   },
 ];
 
@@ -57,10 +65,14 @@ export default async function HelpPage() {
           <div key={t.title} className="border-t border-brass/40 pt-6">
             <h2 className="text-[30px]">{t.title}</h2>
             <p className="mt-3 text-muted">{t.body}</p>
+            <Link href={t.link.href} className="link mt-3 inline-block text-[15px] text-brass-ink">
+              {t.link.label}
+            </Link>
           </div>
         ))}
       </section>
 
+      <JsonLd data={faqPage(home.faq)} />
       <section className="wrap pb-24">
         <h2 className="mb-8 text-[44px] md:text-[56px]">Questions</h2>
         <Faq items={home.faq} />

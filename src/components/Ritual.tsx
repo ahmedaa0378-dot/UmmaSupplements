@@ -14,7 +14,7 @@ export function Ritual({ steps, films }: { steps: string[]; films: Film[] }) {
             </div>
           )}
           <div className="mt-6 flex gap-4 border-t border-brass/40 pt-5">
-            <span className="display text-[44px] text-brass">{i + 1}</span>
+            <span className="display text-[44px] text-brass-deep">{i + 1}</span>
             <p className="pt-2 text-lg leading-snug">{s}</p>
           </div>
         </li>

@@ -14,6 +14,7 @@ import { Research } from "@/components/Research";
 import { Reviews } from "@/components/Reviews";
 import { Ritual } from "@/components/Ritual";
 import { getChecks, getCompany, getHome, getProduct, getProducts, getReviews } from "@/lib/content";
+import { breadcrumbs, faqPage, JsonLd, pageMeta, productLd } from "@/lib/seo";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -23,7 +24,13 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const product = await getProduct((await params).slug);
-  return product ? { title: product.name, description: product.intro } : {};
+  if (!product) return {};
+  return pageMeta({
+    title: product.seo?.title ?? product.name,
+    description: product.seo?.description ?? product.intro,
+    path: `/products/${product.slug}`,
+    image: product.image,
+  });
 }
 
 export default async function ProductPage({ params }: Params) {
@@ -45,6 +52,17 @@ export default async function ProductPage({ params }: Params) {
 
   return (
     <>
+      <JsonLd
+        data={[
+          productLd(product),
+          breadcrumbs([
+            { name: "Home", path: "/" },
+            { name: "Shop", path: "/shop" },
+            { name: product.name, path: `/products/${product.slug}` },
+          ]),
+          ...(isCollagen ? [faqPage(home.faq)] : []),
+        ]}
+      />
       {/* Gallery and buy box */}
       <section>
         <div className="wrap grid gap-10 pb-16 pt-8 md:grid-cols-2 md:gap-16 md:pb-24 md:pt-14">
@@ -96,7 +114,7 @@ export default async function ProductPage({ params }: Params) {
         <section className="bg-cream">
           <div className="wrap py-20 md:py-28">
             <div className="mx-auto max-w-[860px] text-center">
-              <p className="display text-[110px] leading-none text-brass md:text-[170px]" aria-hidden="true">{home.story.stat}</p>
+              <p className="display text-[110px] leading-none text-brass-deep md:text-[170px]" aria-hidden="true">{home.story.stat}</p>
               <h2 className="mt-2 text-[32px] md:mt-0 md:text-[46px]">
                 <span className="sr-only">{home.story.stat} </span>
                 {home.story.statement}
@@ -132,7 +150,7 @@ export default async function ProductPage({ params }: Params) {
             <ol className="space-y-6">
               {product.howTo.map((s, i) => (
                 <li key={s} className="flex gap-5 border-t border-brass/40 pt-5">
-                  {product.howTo.length > 1 && <span className="display text-[44px] text-brass">{i + 1}</span>}
+                  {product.howTo.length > 1 && <span className="display text-[44px] text-brass-deep">{i + 1}</span>}
                   <p className="pt-2 text-lg leading-snug">{s}</p>
                 </li>
               ))}

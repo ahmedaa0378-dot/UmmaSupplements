@@ -105,6 +105,19 @@ export async function Footer() {
             ))}
           </div>
           <div className="md:text-right">
+            <p className="mb-3 flex flex-wrap gap-x-4 gap-y-1 md:justify-end">
+              {[
+                ["Privacy", "/privacy"],
+                ["Terms", "/terms"],
+                ["Shipping", "/shipping-policy"],
+                ["Returns and refunds", "/refund-policy"],
+                ["Contact", "/contact"],
+              ].map(([label, href]) => (
+                <Link key={href} href={href} className="hover:text-ivory hover:underline">
+                  {label}
+                </Link>
+              ))}
+            </p>
             <p>Marketed by {company.marketedBy}</p>
             <p className="mt-1">© UMMA Supplements</p>
           </div>
