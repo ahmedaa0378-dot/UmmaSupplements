@@ -46,6 +46,10 @@ export const media = {
   skin: gen + "hf_20261121_224330_cbbddd60-4e25-412d-963c-fc32c438d05b.png",
   hair: gen + "hf_20261121_224252_7a32f2ca-2bbc-4071-a608-ac351487d9a7.png",
   nails: gen + "hf_20261121_224330_25c1d54c-96ec-420b-99fd-bdb56aa02535.png",
+  // Dec 2026: men and family imagery for the unisex positioning.
+  runStairs: gen + "hf_20261205_204927_1196683f-fb17-4c84-b54d-f965cf907a7b.png",
+  familyBreakfast: gen + "hf_20261205_204927_5d61c5a0-0762-4a0e-b8e6-7d4c1ef6eb66.png",
+  gymShaker: gen + "hf_20261205_204926_24037562-a54d-4041-bb1c-01115b07046d.png",
   joints: gen + "hf_20261121_224252_699bb583-2601-42b4-b839-ce87f9e28d68.png",
   family: gen + "hf_20261121_224330_851b11d5-a346-4490-adff-37f197a1e508.png",
   chai: gen + "hf_20261121_221107_ab31a37b-ce91-4af5-a7a2-185378280a9e.png",

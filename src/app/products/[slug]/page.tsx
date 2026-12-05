@@ -5,8 +5,10 @@ import { notFound } from "next/navigation";
 import { PackPicker } from "@/components/AddToCart";
 import { Checks } from "@/components/Checks";
 import { Faq } from "@/components/Faq";
+import { ListingInfo } from "@/components/ListingInfo";
 import { Gallery } from "@/components/Gallery";
 import { Star } from "@/components/Ornament";
+import { listingDefaults } from "@/content/site";
 import { ProductCard } from "@/components/ProductCard";
 import { Research } from "@/components/Research";
 import { Reviews } from "@/components/Reviews";
@@ -77,6 +79,14 @@ export default async function ProductPage({ params }: Params) {
                 <dd className="text-right">{product.ingredients}</dd>
               </div>
             </dl>
+            <ListingInfo
+              listing={{ ...listingDefaults, ...product.listing }}
+              size={product.size}
+              packs={product.packs}
+              marketedBy={company.marketedBy}
+              fssaiLicence={company.fssaiLicence}
+              isFood={isFood}
+            />
           </div>
         </div>
       </section>

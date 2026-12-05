@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { inr, type Pack } from "@/content/site";
+import { useCountry, Waitlist } from "./country";
 import { useCart } from "./cart";
 
 type Props = {
@@ -15,8 +16,11 @@ type Props = {
 /* Pack picker plus add-to-cart for a product page. */
 export function PackPicker({ name, image, packs, placeholder, halal }: Props) {
   const { add } = useCart();
+  const { country } = useCountry();
   const [picked, setPicked] = useState(packs[0]?.id);
   const pack = packs.find((p) => p.id === picked);
+
+  if (!country.sells) return <Waitlist product={name} />;
 
   if (!pack) {
     return (

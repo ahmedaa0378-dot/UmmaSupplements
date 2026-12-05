@@ -19,10 +19,20 @@ export function WelcomeOffer() {
     } catch {
       return;
     }
+    // Never on top of the cookie banner: wait for a cookie choice first.
+    let waiting = false;
     const show = () => {
-      setOpen(true);
       cleanup();
+      if (!localStorage.getItem("umma_consent")) {
+        waiting = true;
+        return;
+      }
+      setOpen(true);
     };
+    const onConsent = () => {
+      if (waiting) window.setTimeout(() => setOpen(true), 1500);
+    };
+    window.addEventListener("umma:consent", onConsent);
     const onScroll = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       if (max > 0 && window.scrollY / max > 0.33) show();
@@ -33,7 +43,10 @@ export function WelcomeOffer() {
       window.clearTimeout(timer);
       window.removeEventListener("scroll", onScroll);
     };
-    return cleanup;
+    return () => {
+      cleanup();
+      window.removeEventListener("umma:consent", onConsent);
+    };
   }, []);
 
   const close = () => {

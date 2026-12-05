@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { useCart } from "./cart";
+import { CountrySelect } from "./country";
 
 type Props = {
   nav: { label: string; href: string }[];
@@ -46,6 +47,9 @@ export function Header({ nav, announcement }: Props) {
           </Link>
 
           <div className="flex items-center gap-6 justify-self-end text-[15px]">
+            <div className="hidden md:block">
+              <CountrySelect />
+            </div>
             <Link href="/#reviews" className={`hidden md:inline ${link}`}>
               Reviews
             </Link>
@@ -63,6 +67,9 @@ export function Header({ nav, announcement }: Props) {
                   {n.label}
                 </Link>
               ))}
+              <div className="mt-2 py-3">
+                <CountrySelect />
+              </div>
             </div>
           </nav>
         )}

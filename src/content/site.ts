@@ -38,6 +38,25 @@ export type Product = {
   facts: { term: string; detail: string }[];
   ingredients: string;
   howTo: string[];
+  listing?: Partial<Listing>;
+};
+
+/*
+  Details the Legal Metrology (Packaged Commodities) Rules and FSSAI e-commerce rules ask every
+  listing to show. Empty strings are placeholders, shown as "To be confirmed" until filled.
+*/
+export type Listing = {
+  manufacturer: string;
+  manufacturerFssai: string;
+  countryOfOrigin: string;
+  bestBefore: string;
+};
+
+export const listingDefaults: Listing = {
+  manufacturer: "",
+  manufacturerFssai: "",
+  countryOfOrigin: "",
+  bestBefore: "",
 };
 
 const collagenHowTo = [
@@ -69,6 +88,12 @@ export const products: Product[] = [
         alt: "A scoop of collagen powder held over a cup of chai",
         title: "Disappears into your chai",
         points: ["Dissolves in hot or cold drinks", "No taste of its own"],
+      },
+      {
+        image: media.gymShaker,
+        alt: "A scoop of powder tipped into a shaker bottle on a gym bench",
+        title: "Or into your shake",
+        points: ["Add it to a post-workout shake", "Mixes in water or milk"],
       },
       {
         image: media.panelBovine,
@@ -317,7 +342,7 @@ export const home = {
   },
   hero: {
     heading: "Looked after, quietly.",
-    body: "Pure collagen peptides for the years when your body starts asking for a little more. One unflavoured scoop in your morning chai.",
+    body: "Pure collagen peptides for every stage of an active life. One unflavoured scoop in your chai, coffee or shake.",
     primary: { label: "Shop collagen", href: "/products/collagen" },
     note: "From ₹72 a day",
     wide: { video: media.heroFibresWide, poster: media.heroFibresWidePoster },
@@ -333,10 +358,10 @@ export const home = {
   ],
   story: {
     stat: "30%",
-    statement: "of skin collagen can be lost in the first five years after menopause.",
-    source: "Calleja-Agius, Muscat-Baron and Brincat, Menopause International, 2007",
+    statement: "of the protein in your body is collagen.",
+    source: "Ricard-Blum, Cold Spring Harbor Perspectives in Biology, 2011",
     intro:
-      "Collagen is the most abundant protein in the body. The body makes less of it every year from the mid-twenties, and the drop speeds up as oestrogen falls in the forties and fifties.",
+      "Collagen is the most abundant protein in the body, in men and women alike. The body makes less of it every year from the mid-twenties, and sun, smoking and hard training all add to the wear.",
     points: [
       {
         title: "Skin",
@@ -346,13 +371,13 @@ export const home = {
       },
       {
         title: "Joints",
-        body: "Cartilage, tendons and ligaments are built largely from collagen. They take the load of every stair and every errand.",
-        image: media.joints,
-        alt: "A woman in a hijab walking briskly through a park",
+        body: "Cartilage, tendons and ligaments are built largely from collagen. They take the load of every rep, every stair and every long day on your feet.",
+        image: media.runStairs,
+        alt: "A bearded man in a green t-shirt jogging up stone steps in a park at sunrise",
       },
       {
         title: "Hair and nails",
-        body: "Both grow from collagen-rich skin. Nails are often the first place women notice a change.",
+        body: "Both grow from collagen-rich skin. Nails are often the first place people notice a change.",
         image: media.nails,
         alt: "A woman's hands around a cup of chai",
       },
@@ -379,11 +404,11 @@ export const home = {
         source: "Proksch et al., Skin Pharmacology and Physiology, 2014",
       },
       {
-        stat: "12%",
-        label: "faster nail growth in 24 weeks",
+        stat: "15 g",
+        label: "a day for 12 weeks, older men in strength training",
         detail:
-          "25 women took 2.5 g of collagen peptides a day. Nails grew 12% faster and broke 42% less often. The study had no placebo group.",
-        source: "Hexsel et al., Journal of Cosmetic Dermatology, 2017",
+          "Men on a guided strength-training programme who took collagen peptides gained more lean mass and strength than those on placebo.",
+        source: "Zdzieblik et al., British Journal of Nutrition, 2015",
       },
       {
         stat: "10 g",
@@ -397,11 +422,11 @@ export const home = {
   },
   ritual: {
     heading: "One scoop, once a day.",
-    body: "It has no taste, so it goes into whatever is already in your cup.",
+    body: "It has no taste, so it goes into whatever is already in your cup: morning chai, coffee or a post-workout shake.",
     films: [
       { shot: "A level scoop lifted from the tub.", video: media.ritual1, poster: media.scoopJar },
       { shot: "The scoop tipped into a cup of warm chai.", video: media.ritual2 },
-      { shot: "She stirs, lifts the cup and smiles.", video: media.ritual3 },
+      { shot: "A stir, a sip, and on with the day.", video: media.ritual3 },
     ],
   },
   spotlight: {
@@ -411,10 +436,10 @@ export const home = {
     cta: "See the blend",
   },
   banner: {
-    heading: "Made for the women who look after everyone else.",
-    body: "A small daily habit, shared across the breakfast table.",
-    image: media.family,
-    alt: "A mother and daughter in hijabs laughing over chai at the breakfast table",
+    heading: "A daily habit for the whole family.",
+    body: "One scoop each, shared across the breakfast table.",
+    image: media.familyBreakfast,
+    alt: "A family laughing over chai at the breakfast table: father, mother in a hijab, grandfather and teenage son",
   },
   valuePack: {
     placeholder: true,
@@ -431,6 +456,10 @@ export const home = {
     {
       q: "How do I take it?",
       a: "Stir 10 g (one level scoop) into 250 ml of warm chai, coffee, water, a smoothie or yogurt, once a day.",
+    },
+    {
+      q: "Is it for men too?",
+      a: "Yes. Collagen is a protein that everyone's body uses, men and women alike. Many people stir it into a post-workout shake; others take it in their morning chai.",
     },
     {
       q: "How long before I notice anything?",
@@ -521,6 +550,8 @@ export const guide = {
 
 export const company = {
   marketedBy: "M/s Ziaam Corporation, Saidabad, Hyderabad 500059",
+  fssaiLicence: "", // placeholder: the marketer's FSSAI licence number
+  gstin: "", // placeholder
   phone: "+91 85558 19889",
   whatsapp: "918555819889",
   email: "ziaamcorporation@gmail.com",
@@ -553,7 +584,7 @@ export const checks = {
     },
     {
       check: "Dose per serving",
-      why: "Published trials have used between 2.5 g and 10 g of collagen peptides a day.",
+      why: "Published trials have used between 2.5 g and 15 g of collagen peptides a day.",
       umma: "10 g in one level scoop.",
     },
     {
@@ -607,7 +638,7 @@ export const myths = {
     },
     {
       myth: "More collagen is better.",
-      fact: "Trials used 2.5 g to 10 g a day. One level scoop gives 10 g, so there is no need to take more.",
+      fact: "Trials have used 2.5 g to 15 g a day. One level scoop gives 10 g, so there is no need to take more.",
     },
     {
       myth: "You can only get collagen from supplements.",
