@@ -3,7 +3,7 @@ type Item = { myth: string; fact: string };
 /* Myth and fact, side by side. */
 export function Myths({ heading, items }: { heading: string; items: Item[] }) {
   return (
-    <section className="wrap py-20 md:py-28">
+    <section id="myth-and-fact" className="wrap scroll-mt-24 py-20 md:py-28">
       <h2 className="text-[44px] md:text-[64px]">{heading}</h2>
       <dl className="mt-12">
         {items.map((it) => (

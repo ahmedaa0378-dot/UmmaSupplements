@@ -10,7 +10,7 @@ import { CookieConsent } from "@/components/CookieConsent";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { WelcomeOffer } from "@/components/WelcomeOffer";
-import { getCompany, getHome, getNav } from "@/lib/content";
+import { getCompany, getHome, getNav, getProducts } from "@/lib/content";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ummasupplements.com"),
@@ -20,14 +20,15 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const [home, nav, company] = await Promise.all([getHome(), getNav(), getCompany()]);
+  const [home, nav, company, products] = await Promise.all([getHome(), getNav(), getCompany(), getProducts()]);
+  const menuProducts = products.map(({ slug, name, short, image }) => ({ slug, name, short, image }));
 
   return (
     <html lang="en-IN">
       <body>
         <CountryProvider>
         <CartProvider>
-          <Header nav={nav} announcement={home.announcement} />
+          <Header nav={nav} products={menuProducts} announcement={home.announcement} />
           <main>{children}</main>
           <Footer />
           <ChatLauncher faq={home.faq} whatsapp={company.whatsapp} />

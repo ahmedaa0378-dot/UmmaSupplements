@@ -83,7 +83,7 @@ export function CollagenCycle({
   note: { title: string; body: string };
 }) {
   return (
-    <section className="bg-cream">
+    <section id="how-collagen-works" className="scroll-mt-24 bg-cream">
       <div className="wrap py-20 md:py-28">
         <div className="max-w-[720px]">
           <h2 className="text-[44px] md:text-[64px]">{heading}</h2>

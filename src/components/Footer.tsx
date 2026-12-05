@@ -38,22 +38,30 @@ export async function Footer() {
           <div>
             <h2 className="text-[24px]">Learn</h2>
             <ul className="mt-4 space-y-2 text-on-dark-soft">
-              <li>
-                <Link href="/collagen-guide" className={link}>
-                  The collagen guide
-                </Link>
-              </li>
-              <li>
-                <Link href="/#reviews" className={link}>
-                  Reviews
-                </Link>
-              </li>
+              {[
+                { label: "The collagen guide", href: "/collagen-guide" },
+                { label: "How your body makes collagen", href: "/collagen-guide#how-collagen-works" },
+                { label: "Myth and fact", href: "/collagen-guide#myth-and-fact" },
+                { label: "What the studies found", href: "/collagen-guide#research" },
+                { label: "Our story", href: "/our-story" },
+              ].map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className={link}>
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
           <div>
             <h2 className="text-[24px]">Customer care</h2>
             <ul className="mt-4 space-y-2 text-on-dark-soft">
+              <li>
+                <Link href="/help" className={link}>
+                  Help and delivery
+                </Link>
+              </li>
               <li>
                 <a href={`tel:${company.phone.replace(/\s/g, "")}`} className={link}>
                   {company.phone}

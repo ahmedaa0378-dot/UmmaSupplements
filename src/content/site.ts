@@ -562,12 +562,34 @@ export const company = {
   ],
 };
 
-export const nav = [
-  { label: "Shop", href: "/shop" },
-  { label: "Collagen", href: "/products/collagen" },
-  { label: "Perimenopause", href: "/products/perimenopause-blend" },
-  { label: "Collagen guide", href: "/collagen-guide" },
-];
+/* Main navigation. Shop and Learn open panels; the rest are plain links. */
+export const nav = {
+  shop: {
+    groups: [
+      { title: "Collagen", slugs: ["collagen", "marine-collagen"] },
+      { title: "Daily nutrition", slugs: ["perimenopause-blend", "gelatin"] },
+      { title: "Natural care", slugs: ["henna", "multani-mitti"] },
+    ],
+    feature: {
+      title: "Two tubs, fifty days",
+      body: "Most people order two. The pair is ₹3,240 instead of ₹3,600.",
+      href: "/products/collagen",
+      image: media.range,
+      alt: "The UMMA range of collagen, gelatin, henna and Multani mitti",
+    },
+    all: { label: "Shop all", href: "/shop" },
+  },
+  learn: [
+    { label: "The collagen guide", href: "/collagen-guide", note: "What collagen is, the types, and how much to take" },
+    { label: "How your body makes collagen", href: "/collagen-guide#how-collagen-works", note: "Four steps, from food to fibre" },
+    { label: "Myth and fact", href: "/collagen-guide#myth-and-fact", note: "What collagen can and cannot do" },
+    { label: "What the studies found", href: "/collagen-guide#research", note: "Published trials, summarised plainly" },
+    { label: "What to check on any collagen", href: "/#what-to-check", note: "Four things to read on a label" },
+  ],
+  links: [{ label: "Our story", href: "/our-story" }],
+  help: { label: "Help", href: "/help" },
+};
+export type Nav = typeof nav;
 
 export const inr = (n: number) => "₹" + n.toLocaleString("en-IN");
 

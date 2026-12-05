@@ -14,7 +14,7 @@ export function Research({
   note: string;
 }) {
   return (
-    <section className="bg-green text-ivory">
+    <section id="research" className="scroll-mt-24 bg-green text-ivory">
       <div className="wrap py-20 md:py-28">
         <div className="mx-auto max-w-[640px] text-center">
           <Star className="mx-auto mb-6 text-brass" size={24} />

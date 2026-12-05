@@ -3,7 +3,7 @@ type Row = { check: string; why: string; umma: string; link?: { href: string; la
 /* A buying guide: what to look for on any collagen label, with our answer beside each check. */
 export function Checks({ heading, intro, rows }: { heading: string; intro: string; rows: Row[] }) {
   return (
-    <section className="wrap py-20 md:py-28">
+    <section id="what-to-check" className="wrap scroll-mt-24 py-20 md:py-28">
       <div className="grid gap-6 md:grid-cols-12 md:items-end">
         <h2 className="text-[44px] md:col-span-7 md:text-[64px]">{heading}</h2>
         <p className="max-w-[44ch] text-lg text-muted md:col-span-5 md:justify-self-end">{intro}</p>
